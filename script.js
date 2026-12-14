@@ -17,6 +17,10 @@ function Book(title, author, pages, read) {
     this.read = read
 }
 
+Book.prototype.toggleRead = function () {
+    this.read = !this.read
+};
+
 function addBookToLibrary(title, author, pages, read) {
     const book = new Book(title, author, pages, read);
 
@@ -36,11 +40,23 @@ function displayBooks() {
         } else {
             card.textContent = `${book.title} ${book.author} ${book.pages} Not read yet`
         }
-        const deleteBtn = document.createElement("button")
+        const readBtn = document.createElement("button");
+        if (book.read) {
+            readBtn.textContent = "Mark as unread";
+        } else {
+            readBtn.textContent = "Mark as read";
+        }
+        card.appendChild(readBtn);
+        readBtn.addEventListener("click", () => {
+            readBtn.textContent = "Mark as unread";
+            book.toggleRead();
+            displayBooks();
+        })
+        const deleteBtn = document.createElement("button");
         deleteBtn.textContent = "Delete";
         card.appendChild(deleteBtn);
         deleteBtn.addEventListener("click", () => {
-            myLibrary = myLibrary.filter(b => b !== book);
+            myLibrary = myLibrary.filter(b => b.id !== book.id);
             displayBooks()
         })
         card.dataset.id = book.id;
