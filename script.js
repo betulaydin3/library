@@ -1,5 +1,13 @@
-const myLibrary = [];
+let myLibrary = [];
 const library = document.querySelector("#library");
+const newBookButton = document.querySelector("#new-book-btn");
+const cancelButton = document.querySelector("#cancel-btn");
+const dialog = document.querySelector("#book-dialog");
+const form = document.querySelector("#book-form");
+const titleInput = document.querySelector("#title");
+const authorInput = document.querySelector("#author");
+const pagesInput = document.querySelector("#pages");
+const readInput = document.querySelector("#read");
 
 function Book(title, author, pages, read) {
     this.title = title;
@@ -28,8 +36,35 @@ function displayBooks() {
         } else {
             card.textContent = `${book.title} ${book.author} ${book.pages} Not read yet`
         }
+        const deleteBtn = document.createElement("button")
+        deleteBtn.textContent = "Delete";
+        card.appendChild(deleteBtn);
+        deleteBtn.addEventListener("click", () => {
+            myLibrary = myLibrary.filter(b => b !== book);
+            displayBooks()
+        })
         card.dataset.id = book.id;
         library.appendChild(card);
     }
 }
+
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const title = titleInput.value;
+    const author = authorInput.value;
+    const pages = Number(pagesInput.value);
+    const read = readInput.checked;
+    addBookToLibrary(title, author, pages, read);
+    displayBooks();
+    form.reset();
+    dialog.close();
+});
+
+newBookButton.addEventListener("click", () => {
+    dialog.showModal();
+})
+
+cancelButton.addEventListener("click", () => {
+    dialog.close()
+})
 displayBooks();

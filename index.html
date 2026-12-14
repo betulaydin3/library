@@ -1,13 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Library</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <div id="library"></div>
+    <button id="new-book-btn">New Book</button>
+
+    <dialog id="book-dialog">
+        <form id="book-form">
+            <label>Title <input id="title" type="text" required></label>
+            <label>Author <input id="author" type="text" required></label>
+            <label>Pages <input id="pages" type="number" min="1" required></label>
+            <label>Read <input id="read" type="checkbox"></label>
+            <button type="submit">Add book</button>
+            <button type="button" id="cancel-btn">Cancel</button>
+        </form>
+    </dialog>
     <script src="script.js"></script>
 </body>
+
 </html>
